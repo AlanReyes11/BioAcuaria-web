@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de Sesion</title>
+  <link rel="stylesheet" href="../css/style_login.css">
+</head>
+<body>
+  <div class="background"></div>
+  
+  <div class="container" id="container">
+    
+    <!--Login-->
+    <div class="form-panel">
+      <form action="#">
+        <h1>Iniciar Sesión</h1>
+        <input type="email" placeholder="Correo" />
+        <input type="password" placeholder="Contraseña" />
+        <button type="submit">Entrar</button>
+      </form>
+    </div>
+
+    <!--Registro-->
+    <div class="form-panel">
+      <form action="#">
+        <h1>Crear Cuenta</h1>
+        <input type="text" placeholder="Nombre completo" />
+        <input type="email" placeholder="Correo electrónico" />
+        <input type="password" placeholder="Contraseña" />
+        <!-- SELECTOR DE ROLES 
+          <select> 
+          <option value="">Selecciona tu rol</option>
+          <option value="alumno">Alumno</option>
+          <option value="maestro">Maestro</option>
+        </select> -->
+        <button type="submit">Registrarse</button>
+      </form>
+    </div>
+
+    <!--Panel-->
+    <div class="overlay" id="overlay">
+      <div class="overlay-content">
+        <img src="../assets/logo.png" alt="Logo" class="logo">
+        <h2 id="overlay-title">¡Bienvenido de nuevo!</h2>
+        <p id="overlay-text">Si ya tienes una cuenta, inicia sesión aquí.</p>
+        <button class="ghost" id="toggleBtn">Iniciar Sesión</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="../js/login.js"></script>
+</body>
+</html>

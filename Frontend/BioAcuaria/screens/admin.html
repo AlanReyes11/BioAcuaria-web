@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración</title>
+  <link rel="stylesheet" href="../css/style_admin.css">
+</head>
+<body>
+  <div class="Fondo-adminpage.jpg"></div>
+  
+  <header>
+  <a href="../index.html" class="logo-link">
+    <img src="../assets/logo.png" alt="Logo" class="logo">
+  </a>
+  <h1 class="header-title">Panel de Administración</h1>
+  <button id="logoutBtn" class="btn logout">Cerrar sesión</button>
+</header>
+
+  <main>
+    <!-- 🔹 Usuarios -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Usuarios</h2>
+        <button id="openUserFormBtn" class="btn primary">+ Agregar Usuario</button>
+      </div>
+      <div class="table-container">
+        <table id="usersTable">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Rol</th>
+              <th>Fecha creación</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 🔹 Grupos -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Grupos</h2>
+        <button id="openGroupFormBtn" class="btn primary">+ Agregar Grupo</button>
+      </div>
+      <div class="table-container">
+        <table id="groupsTable">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Maestro</th>
+              <th>Correo Maestro</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 🔸 Modal Crear Usuario -->
+  <div id="userModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Agregar Usuario</h3>
+      <form id="userForm">
+        <input type="text" id="name" placeholder="Nombre" required>
+        <input type="email" id="email" placeholder="Correo" required>
+        <input type="password" id="password" placeholder="Contraseña" required>
+        <select id="role" required>
+          <option value="">Selecciona un rol</option>
+          <option value="Admin">Admin</option>
+          <option value="Maestro">Maestro</option>
+        </select>
+        <button type="submit" class="btn success">Guardar</button>
+        <button type="button" id="closeUserModal" class="btn cancel">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🔸 Modal Crear Grupo -->
+  <div id="groupModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Agregar Grupo</h3>
+      <form id="groupForm">
+        <input type="text" id="nombreGrupo" placeholder="Nombre del grupo" required>
+        <textarea id="descripcionGrupo" placeholder="Descripción" required></textarea>
+        <button type="submit" class="btn success">Guardar</button>
+        <button type="button" id="closeGroupModal" class="btn cancel">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

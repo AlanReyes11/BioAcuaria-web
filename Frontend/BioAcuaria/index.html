@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioAcuaria - Inicio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="./assets/logo.png" alt="BioAcuaria Logo">
+            <span>BIOACUARIA</span>
+        </div>
+        <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Sobre Nosotros</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li id="admin-link" style="display:none;"><a href="./screens/admin.html">Administrador</a></li>
+            <li><a href="./screens/login.html" id="login-btn" class="btn-login">Iniciar Sesión</a></li>
+            <li><a href="#" id="logout-btn" class="btn-login" style="display:none;">Cerrar Sesión</a></li>
+        </ul>
+
+
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Bienvenido a BioAcuaria</h1>
+                <p>Monitoreo de ecosistemas acuáticos e innovación en sostenibilidad</p>
+                <a href="#proyectos" class="btn-primary">Conocer Proyectos</a>
+            </div>
+        </section>
+
+        <section id="nosotros" class="info-section">
+            <h2>Sobre Nosotros</h2>
+            <p>BioAcuaria es una iniciativa enfocada en la preservación de ecosistemas acuáticos mediante tecnologías IoT y educación ambiental.</p>
+        </section>
+
+        <section id="proyectos" class="info-section">
+            <h2>Proyectos</h2>
+            <p>Desarrollamos soluciones para monitoreo de ríos, lagos y océanos, optimizando recursos y promoviendo prácticas sostenibles.</p>
+        </section>
+
+        <section id="contacto" class="info-section">
+            <h2>Contacto</h2>
+            <p>Puedes comunicarte con nosotros mediante correo electrónico o redes sociales.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 BioAcuaria. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const adminLink = document.getElementById('admin-link');
+
+        // Mostrar/ocultar según sesión
+        const user = JSON.parse(localStorage.getItem("user"));
+
+        if (user) {
+            loginBtn.style.display = 'none';
+            logoutBtn.style.display = 'inline-block';
+            
+            // Mostrar enlace Admin solo si es administrador
+            if (user.role === "Admin") {
+                adminLink.style.display = 'inline-block';
+            }
+        } else {
+            loginBtn.style.display = 'inline-block';
+            logoutBtn.style.display = 'none';
+            adminLink.style.display = 'none';
+        }
+
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem("user");
+            loginBtn.style.display = 'inline-block';
+            logoutBtn.style.display = 'none';
+            adminLink.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>

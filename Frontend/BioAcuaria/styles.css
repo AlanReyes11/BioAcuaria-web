@@ -1,0 +1,111 @@
+/* Fuente y Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background: url("../BioAcuaria/assets/Fondo-mainpage.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+}
+
+/* Header y Navegación */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: rgba(10, 83, 128, 0.85);
+}
+
+header .logo img {
+    height: 50px;
+    margin-right: 10px;
+}
+
+header .logo span {
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+/* Todos los links del nav alineados verticalmente */
+nav ul li a {
+    display: flex;
+    align-items: center;   /* centra verticalmente */
+    justify-content: center; /* opcional para centrar horizontalmente si quieres */
+    height: 36px;           /* misma altura para links y botones */
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    padding: 0 10px;       /* padding horizontal uniforme */
+}
+
+/* Botones login/logout */
+nav ul li a.btn-login {
+    border: 2px solid #fff;
+    border-radius: 20px;
+    padding: 0 15px;       /* ajusta horizontal según tu diseño */
+}
+
+
+nav ul li a:hover {
+    color: #00ffea;
+}
+
+
+.hero {
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: rgba(0,0,0,0.4);
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+.btn-primary {
+    padding: 12px 25px;
+    background: #00aaff;
+    border-radius: 25px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #0088cc;
+}
+
+/* Secciones de Información */
+.info-section {
+    padding: 60px 50px;
+    background-color: rgba(0, 0, 0, 0.5);
+    margin: 20px 0;
+    border-radius: 15px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    background-color: rgba(0, 123, 200, 0.85);
+}
